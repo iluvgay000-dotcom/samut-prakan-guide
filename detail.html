@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายละเอียดสถานที่ - Samut Prakan Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Kanit', sans-serif; margin: 0; line-height: 1.8; color: #444; background: #fff; }
+        .nav { padding: 20px; background: white; border-bottom: 2px solid #eee; position: sticky; top: 0; z-index: 100; }
+        .nav a { text-decoration: none; color: #005f73; font-weight: bold; font-size: 1.1rem; }
+        
+        .hero { height: 450px; background-size: cover; background-position: center; display: flex; align-items: flex-end; }
+        .hero-text { background: linear-gradient(transparent, rgba(0,0,0,0.85)); width: 100%; padding: 60px 20px; color: white; }
+        .hero-text h1 { max-width: 1000px; margin: 0 auto; font-size: 3.2rem; }
+        
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+        h2 { color: #005f73; border-left: 10px solid #ee9b00; padding-left: 20px; margin-top: 50px; font-size: 2rem; }
+        .history-box { font-size: 1.2rem; text-indent: 2.5em; text-align: justify; margin-bottom: 30px; color: #555; }
+        
+        /* ปรับ Grid ให้การ์ดสูงเท่ากัน */
+        .highlight-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; 
+            margin: 40px 0; 
+            align-items: stretch; 
+        }
+        
+        /* สไตล์การ์ดจุดเช็คอิน */
+        .highlight-item { 
+            background: #f9f9f9; 
+            padding: 25px; 
+            border-radius: 20px; 
+            border-top: 5px solid #ee9b00; 
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .highlight-item:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .highlight-item img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; }
+        .highlight-item h3 { color: #005f73; margin-top: 0; font-size: 1.4rem; }
+        .highlight-item p { flex-grow: 1; margin-bottom: 0; }
+
+        /* สไตล์ Popup (Modal) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            overflow: auto;
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background-color: #fff;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 25px;
+            max-width: 800px;
+            position: relative;
+            animation: zoomIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+        }
+        @keyframes zoomIn { from {transform:scale(0.7); opacity:0} to {transform:scale(1); opacity:1} }
+        .close-modal {
+            position: absolute;
+            right: 20px; top: 15px;
+            font-size: 35px; font-weight: bold; color: #fff; cursor: pointer;
+            z-index: 10; text-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        #modal-img { width: 100%; max-height: 450px; object-fit: cover; }
+        .modal-body { padding: 30px; }
+        #modal-title { color: #005f73; margin-top: 0; font-size: 2rem; }
+        #modal-desc { font-size: 1.15rem; line-height: 1.8; color: #555; text-align: justify; }
+
+        .contact-card { background: #005f73; color: white; padding: 40px; border-radius: 30px; margin-top: 50px; }
+        .contact-card h3 { margin-top: 0; font-size: 1.8rem; border-bottom: 2px solid rgba(255,255,255,0.2); padding-bottom: 15px; }
+        .contact-info { display: flex; flex-direction: column; gap: 15px; font-size: 1.1rem; }
+        .contact-info a { color: #ffca3a; text-decoration: none; font-weight: bold; }
+        .price-box { background: #f0f7f8; padding: 25px; border-radius: 20px; margin: 20px 0; border: 1px dashed #005f73; }
+        .price-tag { color: #d62828; font-weight: bold; }
+        .map-btn { display: inline-flex; align-items: center; gap: 10px; background: #ee9b00; color: white; padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 1.2rem; transition: 0.3s; margin-top: 20px; }
+        .map-btn:hover { background: #d48a00; transform: scale(1.05); }
+        footer { background: #111; color: white; text-align: center; padding: 40px; margin-top: 80px; }
+    </style>
+</head>
+<body>
+
+<div class="nav"><div style="max-width: 1000px; margin: 0 auto;"><a href="index.html"><i class="fas fa-chevron-left"></i> กลับไปหน้าหลัก</a></div></div>
+
+<div class="hero" id="h-bg">
+    <div class="hero-text"><h1 id="h-title"></h1></div>
+</div>
+
+<div class="container">
+    <div id="h-content"></div>
+</div>
+
+<div id="infoModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <img id="modal-img" src="" alt="จุดเช็คอิน">
+        <div class="modal-body">
+            <h2 id="modal-title"></h2>
+            <p id="modal-desc"></p>
+        </div>
+    </div>
+</div>
+
+<footer><p>© 2025 Samut Prakan Guide</p></footer>
+
+<script>
+    function openModal(title, img, desc) {
+        document.getElementById('modal-title').innerText = title;
+        document.getElementById('modal-img').src = img;
+        document.getElementById('modal-desc').innerText = desc;
+        document.getElementById('infoModal').style.display = "block";
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+        document.getElementById('infoModal').style.display = "none";
+        document.body.style.overflow = "auto";
+    }
+
+    window.onclick = function(event) {
+        if (event.target == document.getElementById('infoModal')) { closeModal(); }
+    }
+
+    const data = {
+        bangpu: {
+            title: "สถานตากอากาศบางปู",
+            img: "https://api.tourismthailand.org/upload/live/content_article/21-20359.png",
+            content: `
+                <h2><i class="fas fa-history"></i> ประวัติความเป็นมา</h2>
+                <div class="history-box">
+                    สถานตากอากาศบางปู เป็นสถานที่ท่องเที่ยวพักผ่อนตากอากาศทางชายทะเลด้านอ่าวไทยที่มีชื่อเสียงในจังหวัดสมุทรปราการ มีพื้นที่ทั้งหมดถึง 639 ไร่ เป็นพื้นที่ที่มีความหลากหลายทางชีวภาพและธรรมชาติอันสมบูรณ์ มีเส้นทางชมป่าและเส้นทางชมนกที่น่าสนใจ โดยมีจำนวนนกกว่า 200 ชนิดอาศัยอยู่ ให้นักท่องเที่ยวได้เลือกชมตลอดทั้งปี โดยเฉพาะในช่วงประมาณกลางเดือนตุลาคมถึงเดือนพฤศจิกายนของทุกปี นกนางนวลจำนวนเป็นพันเป็นหมื่นตัว จะอพยพหนีหนาวจากแถบไซบีเรีย ประเทศจีน และมองโกเลีย เพื่อมาอาศัยพักพิงอยู่ที่นี่ในช่วงฤดูหนาว
+                </div>
+                <h2><i class="fas fa-star"></i> จุดเช็คอินแนะนำ (คลิกเพื่อดูรูปใหญ่)</h2>
+                <div class="highlight-grid">
+                    <div class="highlight-item" onclick="openModal('สะพานสุขตา', 'bangpu-bird.jpg', 'สะพานคอนกรีตสีขาวสะอาดตาที่ทอดยาวลงสู่ทะเลอ่าวไทยเป็นระยะทางกว่า 500 เมตร เป็นแลนด์มาร์คสำคัญและเป็นจุดชมนกนางนวลที่โด่งดังที่สุดในประเทศไทย')">
+                        <img src="bangpu-bird.jpg">
+                        <h3>1. สะพานสุขตา</h3>
+                        <p>สะพานคอนกรีตสีขาวสะอาดตาที่ทอดยาวลงสู่ทะเลอ่าวไทยเป็นระยะทางกว่า 500 เมตร เป็นแลนด์มาร์คสำคัญ...</p>
+                    </div>
+                    <div class="highlight-item" onclick="openModal('จุดชมวิวสะพานปลาบางปู', 'sapanred.jpg', 'อีกหนึ่งจุดถ่ายรูปริมชายฝั่งที่ดี มีมุมมองธรรมชาติ และบรรยากาศเงียบสงบ เหมาะกับการมานั่งพัก รับลมทะเล หรือถ่ายภาพวิววิวทิวทัศน์ทั้งเช้าและเย็น')">
+                        <img src="sapanred.jpg">
+                        <h3>2. จุดชมวิวสะพานปลา</h3>
+                        <p>อีกหนึ่งจุดถ่ายรูปริมชายฝั่งที่ดี มีมุมมองธรรมชาติ และบรรยากาศเงียบสงบ เหมาะกับการมานั่งพัก รับลมทะเล...</p>
+                    </div>
+                    <div class="highlight-item" onclick="openModal('ศูนย์การเรียนรู้ธรรมชาติบางปู', 'pachaid.jpg', 'ที่นี่เป็นจุดสำหรับสำรวจระบบนิเวศป่าชายเลนและพื้นที่ชุ่มน้ำ เรียนรู้เกี่ยวกับพันธุ์ไม้ ปักษี และสัตว์น้ำ นอกจากจะได้ชมธรรมชาติแล้ว ยังเหมาะสำหรับครอบครัวและเด็ก ๆ')">
+                        <img src="pachaid.jpg">
+                        <h3>3. ศูนย์การเรียนรู้ธรรมชาติ</h3>
+                        <p>ที่นี่เป็นจุดสำหรับสำรวจระบบนิเวศป่าชายเลนและพื้นที่ชุ่มน้ำ เรียนรู้เกี่ยวกับพันธุ์ไม้ ปักษี และสัตว์น้ำ...</p>
+                    </div>
+                    <div class="highlight-item" onclick="openModal('ศาลาสุขใจ', 'สาลาสุขใจ.jpg', 'อาคารทรงแปดเหลี่ยมขนาดใหญ่ตั้งอยู่ปลายสะพาน เป็นที่ตั้งของร้านอาหารทะเลชื่อดังและลานเต้นลีลาศย้อนยุค ในวันเสาร์จะมีดนตรีสดและมีนักเต้นลีลาศมารวมตัวกันจำนวนมาก')">
+                        <img src="สาลาสุขใจ.jpg">
+                        <h3>4. ศาลาสุขใจ</h3>
+                        <p>อาคารทรงแปดเหลี่ยมขนาดใหญ่ตั้งอยู่ปลายสะพาน เป็นที่ตั้งของร้านอาหารทะเลชื่อดังและลานเต้นลีลาศย้อนยุค...</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <h3><i class="fas fa-info-circle"></i> ข้อมูลการติดต่อและบริการ</h3>
+                    <div class="contact-info">
+                        <div><i class="fas fa-map-marker-alt"></i> <b>ที่ตั้ง:</b> 164 ถ. สุขุมวิท ตำบล บางปูใหม่ อำเภอเมืองสมุทรปราการ สมุทรปราการ 10280</div>
+                        <div><i class="fas fa-clock"></i> <b>เวลาเปิด-ปิด:</b> 10.00 น. - 20.00 น. (เปิดบริการทุกวัน)</div>
+                        <div><i class="fas fa-phone-alt"></i> <b>เบอร์โทรศัพท์:</b> 02-323-9911</div>
+                        <div><i class="fab fa-facebook"></i> <b>Facebook:</b> <a href="https://www.facebook.com/BangpuRecreationCenter" target="_blank">สถานตากอากาศบางปู</a></div>
+                    </div>
+                    <a href="https://maps.app.goo.gl/YvDgu8B4M5Rq5tzK9" target="_blank" class="map-btn"><i class="fas fa-map-marked-alt"></i> เปิดแผนที่ Google Maps นำทาง</a>
+                </div>
+            `
+        },
+        muangboran: {
+            title: "เมืองโบราณ",
+            img: "https://cms.muangboranmuseum.com/wp-content/uploads/2022/10/Ancient-City-Group-1.jpg",
+            content: `
+                <h2><i class="fas fa-history"></i> ประวัติความเป็นมา</h2>
+                <div class="history-box">
+                    เมืองโบราณ สมุทรปราการเป็นพิพิธภัณฑ์เอกชนกลางแจ้งที่มีพื้นที่กว่า 800 ไร่ เริ่มก่อสร้างเมื่อปี พ.ศ. 2506 โดยคุณเล็ก และคุณประไพ วิริยะพันธุ์ ลักษณะที่ดินมีแผนผังคล้ายกับแผนที่ประเทศไทย และได้มีการจัดวางสถานที่ทางประวัติศาสตร์และวัฒนธรรมที่สำคัญของประเทศในทุกภาคตามแผนผังที่ดิน ภายในประกอบด้วยโบราณสถาน ปูชนียสถาน เช่น วัด ตลาดน้ำ ตลาดบก พระราชวัง เป็นต้น
+                </div>
+                <h2><i class="fas fa-star"></i> จุดเช็คอินแนะนำ (คลิกเพื่อดูรูปใหญ่)</h2>
+                <div class="highlight-grid">
+                    <div class="highlight-item" onclick="openModal('พระที่นั่งสรรเพชญปราสาท', 'ปราสาท.jpg', 'จำลองจากพระที่นั่งสำคัญในกรุงศรีอยุธยา โดดเด่นด้วยสถาปัตยกรรมแบบราชสำนักที่มีความยิ่งใหญ่และประณีต สะท้อนถึงความรุ่งเรืองของอาณาจักรอยุธยาในอดีต')">
+                        <img src="ปราสาท.jpg">
+                        <h3>1. พระที่นั่งสรรเพชญปราสาท</h3>
+                        <p>จำลองจากพระที่นั่งสำคัญในกรุงศรีอยุธยา โดดเด่นด้วยสถาปัตยกรรมแบบราชสำนักที่มีความยิ่งใหญ่...</p>
+                    </div>
+                    <div class="highlight-item" onclick="openModal('ตลาดน้ำโบราณ', 'ตลาด.jpg', 'นำเสนอวิถีชีวิตของชุมชนริมน้ำในสมัยก่อน ผ่านเรือนไม้และสภาพแวดล้อมแบบดั้งเดิม ให้บรรยากาศอบอุ่นและเป็นกันเอง')">
+                        <img src="ตลาด.jpg">
+                        <h3>2. ตลาดน้ำโบราณ</h3>
+                        <p>นำเสนอวิถีชีวิตของชุมชนริมน้ำในสมัยก่อน ผ่านเรือนไม้และสภาพแวดล้อมแบบดั้งเดิม ให้บรรยากาศอบอุ่น...</p>
+                    </div>
+                    <div class="highlight-item" onclick="openModal('ปราสาทพนมรุ้ง', 'พนมรุ้ง.jpg', 'ถ่ายทอดศิลปะขอมโบราณผ่านโครงสร้างหินที่แข็งแรงและงดงาม สะท้อนอิทธิพลทางวัฒนธรรมจากอารยธรรมขอมในดินแดนไทย')">
+                        <img src="พนมรุ้ง.jpg">
+                        <h3>3. ปราสาทพนมรุ้ง</h3>
+                        <p>ถ่ายทอดศิลปะขอมโบราณผ่านโครงสร้างหินที่แข็งแรงและงดงาม สะท้อนอิทธิพลทางวัฒนธรรมจากอารยธรรมขอม...</p>
+                    </div>
+                    <div class="highlight-item" onclick="openModal('พระมหาเจดีย์ศรีสันติธรรม', 'พระบลรมธาตุ.jpg', 'เจดีย์สีขาวขนาดใหญ่ โดดเด่นด้วยรูปทรงที่สง่างาม แสดงถึงคติความเชื่อทางพุทธศาสนา และเป็นสัญลักษณ์แห่งความสงบและศรัทธา')">
+                        <img src="พระบลรมธาตุ.jpg">
+                        <h3>4. พระมหาเจดีย์ศรีสันติธรรม</h3>
+                        <p>เจดีย์สีขาวขนาดใหญ่ โดดเด่นด้วยรูปทรงที่สง่างาม แสดงถึงคติความเชื่อทางพุทธศาสนา และเป็นสัญลักษณ์...</p>
+                    </div>
+                </div>
+                <h2><i class="fas fa-ticket-alt"></i> อัตราค่าเข้าชม</h2>
+                <div class="price-box">
+                    <p><b>คนไทย:</b> ผู้ใหญ่ <span class="price-tag">400 บาท</span> / เด็ก (6-14 ปี) <span class="price-tag">200 บาท</span></p>
+                    <p><b>ชาวต่างชาติ:</b> ผู้ใหญ่ <span class="price-tag">700 บาท</span> / เด็ก (6-14 ปี) <span class="price-tag">350 บาท</span></p>
+                    <p><small>* ชาวต่างชาติที่มีใบขับขี่ไทยหรือใบอนุญาตทำงาน สามารถใช้สิทธิราคาคนไทยได้</small></p>
+                    <p><b>บริการเสริม:</b> นำรถยนต์ส่วนตัวเข้าพื้นที่ <span class="price-tag">ประมาณ 400 บาท/คัน</span></p>
+                </div>
+                <div class="contact-card">
+                    <h3><i class="fas fa-info-circle"></i> ข้อมูลการติดต่อและบริการ</h3>
+                    <div class="contact-info">
+                        <div><i class="fas fa-map-marker-alt"></i> <b>ที่ตั้ง:</b> 296 หมู่ 1 ถ. สุขุมวิท ตำบล บางปูใหม่ อำเภอเมืองสมุทรปราการ สมุทรปราการ 10280</div>
+                        <div><i class="fas fa-clock"></i> <b>เวลาเปิด-ปิด:</b> 09.00 น. - 19.00 น. (เปิดบริการทุกวัน)</div>
+                        <div><i class="fas fa-phone-alt"></i> <b>เบอร์โทรศัพท์:</b> 02-026-8800</div>
+                        <div><i class="fab fa-facebook"></i> <b>Facebook:</b> <a href="https://www.facebook.com/muangborantheancientcity/?locale=th_TH" target="_blank">เมืองโบราณ Muangboran The Ancient City</a></div>
+                    </div>
+                    <a href="https://maps.app.goo.gl/T8UZHFvVgJVV1t1n7" target="_blank" class="map-btn"><i class="fas fa-map-marked-alt"></i> เปิดแผนที่ Google Maps นำทาง</a>
+                </div>
+            `
+        },
+        erawan: {
+            title: "พิพิธภัณฑ์ช้างเอราวัณ",
+            img: "https://www.muangboranmuseum.com/wp-content/uploads/2022/10/Erawan-Museum-1.jpg",
+            content: `
+                <h2><i class="fas fa-history"></i> ประวัติความเป็นมา</h2>
+                <div class="history-box">
+                    พิพิธภัณฑ์ช้างเอราวัณก่อตั้งโดยคุณเล็ก วิริยะพันธุ์ เพื่ออนุรักษ์มรดกศิลปวัฒนธรรมไทย โดยสร้างเป็นช้างสามเศียรยักษ์สูงเท่าตึก 14 ชั้น ภายในจัดแสดงโบราณวัตถุและงานศิลปะตามความเชื่อเรื่องไตรภูมิ
+                </div>
+                <h2><i class="fas fa-star"></i> ไฮไลท์แนะนำ (คลิกเพื่อดูรูปใหญ่)</h2>
+                <div class="highlight-grid">
+                    <div class="highlight-item" onclick="openModal('ชั้นบาดาล (ชั้นล่าง)', 'บาดาล.jpg', 'จัดแสดงโบราณวัตถุที่เป็นเครื่องถ้วยเบญจรงค์ แจกัน และของสะสมหายาก ภายใต้บรรยากาศที่เงียบสงบและขรึมขลัง')">
+                        <img src="บาดาล.jpg">
+                        <h3>1. ชั้นบาดาล</h3>
+                        <p>จัดแสดงโบราณวัตถุที่เป็นเครื่องถ้วยเบญจรงค์ แจกัน และของสะสมหายาก ภายใต้บรรยากาศที่เงียบสงบ...</p>
+                    </div>
+                    <div class="highlight-item" onclick="openModal('ชั้นโลกมนุษย์ (ชั้นกลาง)', 'ชั้นกลาง.jpg', 'ตระการตากับงานปูนปั้นประดับเครื่องเบญจรงค์และเสาดีบุกดุนลาย พร้อมเพดานกระจกสี (Stained Glass) ที่สวยงามที่สุด')">
+                        <img src="ชั้นกลาง.jpg">
+                        <h3>2. ชั้นโลกมนุษย์</h3>
+                        <p>ตระการตากับงานปูนปั้นประดับเครื่องเบญจรงค์และเสาดีบุกดุนลาย พร้อมเพดานกระจกสีที่สวยงาม...</p>
+                    </div>
+                    <div class="highlight-item" onclick="openModal('ชั้นสวรรค์ (ภายในตัวช้าง)', 'ชั้นบน.jpg', 'ประดิษฐานพระพุทธรูปโบราณ และภาพวาดสีฝุ่นบนเพดานที่บอกเล่าเรื่องราวของระบบสุริยะจักรวาล')">
+                        <img src="ชั้นบน.jpg">
+                        <h3>3. ชั้นสวรรค์</h3>
+                        <p>ประดิษฐานพระพุทธรูปโบราณ และภาพวาดสีฝุ่นบนเพดานที่บอกเล่าเรื่องราวของระบบสุริยะจักรวาล...</p>
+                    </div>
+                </div>
+                <h2><i class="fas fa-ticket-alt"></i> อัตราค่าเข้าชม</h2>
+                <div class="price-box">
+                    <p><b>คนไทย:</b> ผู้ใหญ่ <span class="price-tag">250 บาท</span> / เด็ก <span class="price-tag">125 บาท</span></p>
+                    <p><b>ชาวต่างชาติ:</b> ผู้ใหญ่ <span class="price-tag">500 บาท</span> / เด็ก <span class="price-tag">250 บาท</span></p>
+                </div>
+                <div class="contact-card">
+                    <h3><i class="fas fa-info-circle"></i> ข้อมูลการติดต่อ</h3>
+                    <div class="contact-info">
+                        <div><i class="fas fa-map-marker-alt"></i> <b>ที่ตั้ง:</b> หมู่ที่1, 99 ถ. กาญจนาภิเษก ตำบล บางเมืองใหม่ อำเภอเมืองสมุทรปราการ สมุทรปราการ 10270</div>
+                        <div><i class="fas fa-clock"></i> <b>เวลาเปิด-ปิด:</b> 09.00 น. - 18.00 น.(เปิดบริการทุกวัน)</div>
+                        <div><i class="fas fa-phone-alt"></i> <b>เบอร์โทรศัพท์:</b> 02-371-3135</div>
+                        <div><i class="fab fa-facebook"></i> <b>Facebook:</b> <a href="https://www.facebook.com/ErawanMuseumSamutprakan/?locale=th_TH" target="_blank">พิพิธภัณฑ์ช้างเอราวัณ สมุทรปราการ</a></div>
+                    </div>
+                    <a href="https://maps.app.goo.gl/3PLeGMxcWeAL8PcBA" target="_blank" class="map-btn"><i class="fas fa-map-marked-alt"></i> เปิดแผนที่ Google Maps</a>
+                </div>
+            `
+        }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const place = urlParams.get('place') || 'bangpu';
+    const item = data[place];
+
+    if (item) {
+        document.getElementById('h-title').innerText = item.title;
+        document.getElementById('h-bg').style.backgroundImage = `url('${item.img}')`;
+        document.getElementById('h-content').innerHTML = item.content;
+    }
+</script>
+</body>
+</html>
